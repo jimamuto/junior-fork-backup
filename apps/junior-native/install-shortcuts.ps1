@@ -9,7 +9,7 @@ foreach ($file in 'profile.dpapi', '.env', 'docker-compose.images.yml', 'connect
 $output = if ($env:CARGO_TARGET_DIR) { Join-Path $env:CARGO_TARGET_DIR 'debug' } else { "$PSScriptRoot\target\debug" }
 if (!(Test-Path "$output\junior-native.exe")) { throw 'Run cargo build --locked first.' }
 $node = (Get-Command node.exe).Source
-$icon = "$PSScriptRoot\..\desktop\assets\icon.ico"
+$icon = "$PSScriptRoot\junior.ico"
 $launcher = "$output\JuniorLauncher.exe"
 & "$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe "/win32icon:$icon" "/out:$launcher" "$PSScriptRoot\Launcher.cs"
 if ($LASTEXITCODE) { throw 'Could not compile the Junior launcher.' }
@@ -19,7 +19,7 @@ foreach ($folder in 'DesktopDirectory', 'Programs') {
     $link.TargetPath = $launcher
     $link.Arguments = '"{0}" "{1}"' -f $node, (Resolve-Path "$PSScriptRoot\..\..\windows-local\launch.mjs").Path
     $link.WorkingDirectory = $profilePath
-    $link.IconLocation = "$launcher,0"
+    $link.IconLocation = "$icon,0"
     $link.WindowStyle = 1
     $link.Save()
 }

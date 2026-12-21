@@ -7,12 +7,11 @@ using System.Windows.Forms;
 class Launcher
 {
     [DllImport("user32.dll")] static extern bool ShowWindowAsync(IntPtr window, int command);
-    [DllImport("user32.dll")] static extern bool IsIconic(IntPtr window);
     [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr window);
 
     static void Focus(IntPtr window)
     {
-        if (IsIconic(window)) ShowWindowAsync(window, 9); // SW_RESTORE
+        ShowWindowAsync(window, 3); // SW_MAXIMIZE
         SetForegroundWindow(window);
     }
 

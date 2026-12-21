@@ -151,7 +151,7 @@ fn main() {
         let initial = Bounds::centered(None, size(px(1160.), px(640.)), cx);
         cx.open_window(
             WindowOptions {
-                window_bounds: Some(WindowBounds::Windowed(initial)),
+                window_bounds: Some(WindowBounds::Maximized(initial)),
                 window_min_size: Some(size(px(720.), px(480.))),
                 ..Default::default()
             },
