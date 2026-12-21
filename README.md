@@ -1,6 +1,6 @@
-# Rakazo
+# Bolty
 
-**Windows users** ? [Start with your existing Codex login and automatic local sign-in](./windows-local/README.md). This fork builds on [elie222/rakazo](https://github.com/elie222/rakazo).
+**Windows users** - [Start with your existing Codex login and automatic local sign-in](./windows-local/README.md). This fork builds on [elie222/rakazo](https://github.com/elie222/rakazo).
 
 [English](./README.md) | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md)
 
