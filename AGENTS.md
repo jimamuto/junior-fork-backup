@@ -2,12 +2,12 @@
 
 Rules a check cannot hold. `pnpm checks`, `pnpm lint`, typecheck and the PR metadata job enforce the rest, and each failure names its fix: run them before pushing and follow what they say.
 
-## Bolty desktop preview
+## Junior desktop preview
 
 - Keep desktop experiments on `preview/gpui` until the owner approves migration. Preserve the web client and the existing Electron and mobile clients.
-- Read [the desktop guide](apps/bolty-native/README.md) before changing the shell. GPUI owns window controls. WebView2 renders the shared workspace. Reuse the existing API, worker, bot roster, history and tool approvals. Keep bot creation, imports, group chats, sections, private spaces, connected apps, computers and routines available.
+- Read [the desktop guide](apps/junior-native/README.md) before changing the shell. GPUI owns window controls. WebView2 renders the shared workspace. Reuse the existing API, worker, bot roster, history and tool approvals. Keep bot creation, imports, group chats, sections, private spaces, connected apps, computers and routines available.
 - Reuse the existing Windows profile and Codex connector. Keep access on loopback and handoff links single-use. Never commit or log credentials, session links, profile data or private chat content. Never reset the database or replace an existing deployment to test a preview.
-- For shell changes, run `cargo build --locked` from `apps/bolty-native`. For sign-in changes, run `node --check windows-local/open.mjs` from the root. Follow the migration checklist in the guide and distinguish build results from interactive checks. Use a disposable workspace for live automation tests.
+- For shell changes, run `cargo build --locked` from `apps/junior-native`. For sign-in changes, run `node --check windows-local/open.mjs` from the root. Follow the migration checklist in the guide and distinguish build results from interactive checks. Use a disposable workspace for live automation tests.
 
 ## Product
 

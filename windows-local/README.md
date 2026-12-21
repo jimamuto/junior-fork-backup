@@ -1,11 +1,11 @@
-﻿# Windows launcher for Bolty
+﻿# Windows launcher for Junior
 
 This fork adds a local Codex connector and automatic sign-in for one Windows user. It uses the published Rakazo images. Changes to the app source require a separate source build as described in the [project README](../README.md).
 
 Use a private Windows PC with Docker Desktop running Linux containers, Git for Windows, Node 24 and the npm installation of Codex CLI. Check that `codex login status` reports a ChatGPT login. Requests count against that account's limits.
 
 1. In this directory, open Git Bash and run `bash ../infra/compose/install-images.sh --prepare-only` to generate a fresh configuration.
-2. Double-click **Start Bolty.cmd**. The launcher configures a fresh installation, starts Docker Compose and opens the local app on port 18573. Allow time for the initial image downloads.
+2. Double-click **Start Junior.cmd**. The launcher configures a fresh installation, starts Docker Compose and opens the local app on port 18573. Allow time for the initial image downloads.
 3. Run `node test.mjs` for an optional live tool-call test. It sends a sample prompt to Codex.
 
 Use this on a fresh deployment only. If you already run Rakazo, keep using its original launcher and configuration. A second installation with different secrets must not share its database or volumes.

@@ -1,7 +1,7 @@
 #![windows_subsystem = "windows"]
 use gpui::{
-    App, Bounds, Context, FontWeight, KeyBinding, Window, WindowBounds, WindowOptions, actions,
-    div, prelude::*, px, rgb, size,
+    App, Bounds, Context, KeyBinding, Window, WindowBounds, WindowOptions, actions, div,
+    prelude::*, px, rgb, size,
 };
 use std::{
     io::{BufRead, BufReader},
@@ -14,8 +14,7 @@ use wry::{
     dpi::{LogicalPosition, LogicalSize},
 };
 const HOST: &str = "http://127.0.0.1:18573/";
-const BAR: f32 = 42.;
-actions!(bolty, [FullScreen]);
+actions!(junior, [FullScreen]);
 struct Workspace {
     web: Option<WebView>,
     _context: WebContext,
@@ -24,12 +23,8 @@ struct Workspace {
 fn bounds(w: &Window) -> Rect {
     let view = w.viewport_size();
     Rect {
-        position: LogicalPosition::new(0., BAR).into(),
-        size: LogicalSize::new(
-            f32::from(view.width),
-            (f32::from(view.height) - BAR).max(1.),
-        )
-        .into(),
+        position: LogicalPosition::new(0., 0.).into(),
+        size: LogicalSize::new(f32::from(view.width), f32::from(view.height).max(1.)).into(),
     }
 }
 fn session() -> String {
@@ -85,15 +80,23 @@ impl Workspace {
                 let ticket = url.clone();
                 move |dest| dest == ticket || dest.starts_with(HOST)
             })
-            .with_initialization_script(
+            .with_initialization_script(concat!(
                 r#"
  if (window===window.top && location.origin==="http://127.0.0.1:18573") {
+   // Published server images can predate the desktop workspace stylesheet.
+   document.addEventListener("DOMContentLoaded", () => {
+     const style = document.createElement("style");
+     style.textContent = `"#,
+                include_str!("../../web/src/workspace-desktop.css"),
+                r#"`;
+     document.head.append(style);
+   }, {once:true});
    window.addEventListener("keydown", e=>{
      if(e.key==="F11"){e.preventDefault();if(!e.repeat)window.ipc.postMessage("fullscreen")}
    },true)
  }
  "#,
-            )
+            ))
             .with_ipc_handler(move |request| {
                 if request.body() == "fullscreen" {
                     let _ = tx.try_send(());
@@ -111,11 +114,10 @@ impl Workspace {
             }
         })
         .detach();
-        cx.observe_window_bounds(w, |s, w, cx| {
+        cx.observe_window_bounds(w, |s, w, _| {
             if let Some(web) = &s.web {
                 let _ = web.set_bounds(bounds(w));
             }
-            cx.notify()
         })
         .detach();
         Self {
@@ -126,77 +128,7 @@ impl Workspace {
     }
 }
 impl Render for Workspace {
-    fn render(&mut self, w: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let mut bar = div()
-            .flex()
-            .items_center()
-            .w_full()
-            .h(px(BAR))
-            .px(px(14.))
-            .gap(px(8.))
-            .bg(rgb(0x141516))
-            .border_b_1()
-            .border_color(rgb(0x292a2c))
-            .child(
-                div()
-                    .font_family("Segoe Fluent Icons")
-                    .text_color(rgb(0xc3f67a))
-                    .text_size(px(19.))
-                    .child("\u{e945}"),
-            )
-            .child(
-                div()
-                    .font_weight(FontWeight::BOLD)
-                    .text_size(px(16.))
-                    .mr(px(14.))
-                    .child("Bolty"),
-            );
-        for (id, icon, js) in [
-            ("back", "\u{e72b}", "history.back()"),
-            ("forward", "\u{e72a}", "history.forward()"),
-            ("refresh", "\u{e72c}", "location.reload()"),
-        ] {
-            bar = bar.child(
-                div()
-                    .id(id)
-                    .font_family("Segoe Fluent Icons")
-                    .cursor_pointer()
-                    .rounded(px(5.))
-                    .p(px(6.))
-                    .hover(|d| d.bg(rgb(0x303234)))
-                    .on_click(cx.listener(move |s, _, _, _| {
-                        if let Some(web) = &s.web {
-                            let _ = web.evaluate_script(js);
-                        }
-                    }))
-                    .child(icon),
-            );
-        }
-        let full = w.is_fullscreen();
-        bar = bar.child(div().flex_1()).child(
-            div()
-                .id("fullscreen")
-                .flex()
-                .items_center()
-                .gap(px(9.))
-                .px(px(9.))
-                .py(px(5.))
-                .cursor_pointer()
-                .rounded(px(6.))
-                .hover(|d| d.bg(rgb(0x303234)))
-                .on_click(|_, w, _| w.toggle_fullscreen())
-                .child(if full {
-                    "Exit full screen"
-                } else {
-                    "Full screen"
-                })
-                .child(div().text_color(rgb(0xa1a3a5)).child("F11"))
-                .child(div().font_family("Segoe Fluent Icons").child(if full {
-                    "\u{e73f}"
-                } else {
-                    "\u{e740}"
-                })),
-        );
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
         div()
             .size_full()
             .bg(rgb(0x0b0b0b))
@@ -205,10 +137,9 @@ impl Render for Workspace {
             .text_color(rgb(0xf4f4f4))
             .track_focus(&self.focus)
             .on_action(|_: &FullScreen, w, _| w.toggle_fullscreen())
-            .child(bar)
             .when(self.web.is_none(), |d| {
                 d.child(div().p(px(30.)).child(
-                    "Unable to open the workspace. Check Microsoft Edge WebView2 and reopen Bolty.",
+                    "Unable to open the workspace. Check Microsoft Edge WebView2 and reopen Junior.",
                 ))
             })
     }
@@ -225,7 +156,7 @@ fn main() {
                 ..Default::default()
             },
             move |w, cx| {
-                w.set_window_title("Bolty");
+                w.set_window_title("Junior");
                 cx.new(|cx| Workspace::open(w, cx, url))
             },
         )

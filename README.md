@@ -1,6 +1,6 @@
-# Bolty
+# Junior
 
-[Windows desktop preview and migration checklist](./apps/bolty-native/README.md)
+[Windows desktop preview and migration checklist](./apps/junior-native/README.md)
 
 **Windows users** - [Start with your existing Codex login and automatic local sign-in](./windows-local/README.md). This fork builds on [elie222/rakazo](https://github.com/elie222/rakazo).
 

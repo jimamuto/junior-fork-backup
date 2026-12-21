@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const servicesOnly = process.argv.includes("--services-only");
 if (!servicesOnly) process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 if (servicesOnly && !fs.existsSync("profile.dpapi"))
-  throw Error("An existing Bolty profile is required");
+  throw Error("An existing Junior profile is required");
 const model = "chatgpt-codex";
 if (!fs.readFileSync(".env", "utf8").includes("\nRAKAZO_LOCAL_MODELS=")) {
   if (servicesOnly) throw Error("Missing local connector configuration");
@@ -86,6 +86,6 @@ if (!servicesOnly || !(await webReady())) {
   );
   if (!(await webReady())) throw Error("Web service unavailable");
 }
-console.log("Rakazo ready", url);
+console.log("Junior ready", url);
 
 if (!servicesOnly) await import("./open.mjs");

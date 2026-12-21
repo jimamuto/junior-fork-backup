@@ -501,16 +501,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "bolty-native"
-version = "0.1.0"
-dependencies = [
- "async-channel",
- "gpui",
- "gpui_platform",
- "wry",
-]
-
-[[package]]
 name = "built"
 version = "0.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2814,6 +2804,16 @@ dependencies = [
  "cfg-if",
  "futures-util",
  "wasm-bindgen",
+]
+
+[[package]]
+name = "junior-native"
+version = "0.1.0"
+dependencies = [
+ "async-channel",
+ "gpui",
+ "gpui_platform",
+ "wry",
 ]
 
 [[package]]

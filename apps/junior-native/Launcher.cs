@@ -21,8 +21,8 @@ class Launcher
         try
         {
             var directory = AppDomain.CurrentDomain.BaseDirectory;
-            var exe = Path.Combine(directory, "bolty-native.exe");
-            foreach (var process in Process.GetProcessesByName("bolty-native"))
+            var exe = Path.Combine(directory, "junior-native.exe");
+            foreach (var process in Process.GetProcessesByName("junior-native"))
             {
                 if (process.MainWindowHandle != IntPtr.Zero &&
                     String.Equals(process.MainModule.FileName, exe, StringComparison.OrdinalIgnoreCase))
@@ -32,7 +32,7 @@ class Launcher
                 }
             }
 
-            var script = Path.GetFullPath(Path.Combine(directory, @"..\..\..\..\windows-local\launch.mjs"));
+            var script = args[1];
             var info = new ProcessStartInfo(args[0], "\"" + script + "\" --services-only")
             {
                 CreateNoWindow = true,
@@ -42,7 +42,7 @@ class Launcher
             {
                 services.WaitForExit();
                 if (services.ExitCode != 0)
-                    throw new Exception("Check Docker Desktop and your local Bolty installation.");
+                    throw new Exception("Check Docker Desktop and your local Junior installation.");
             }
             Environment.SetEnvironmentVariable("BOLTY_PROFILE", Environment.CurrentDirectory);
             var app = Process.Start(exe);
@@ -52,7 +52,7 @@ class Launcher
         }
         catch (Exception error)
         {
-            MessageBox.Show(error.Message, "Bolty");
+            MessageBox.Show(error.Message, "Junior");
         }
     }
 }
