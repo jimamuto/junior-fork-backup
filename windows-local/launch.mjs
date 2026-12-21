@@ -1,8 +1,9 @@
+import { execFileSync, spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { spawn, execFileSync } from "node:child_process";
 import fs from "node:fs";
 import { setTimeout as wait } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
+
 const servicesOnly = process.argv.includes("--services-only");
 if (!servicesOnly) process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 if (servicesOnly && !fs.existsSync("profile.dpapi"))
@@ -11,12 +12,8 @@ const model = "chatgpt-codex";
 if (!fs.readFileSync(".env", "utf8").includes("\nRAKAZO_LOCAL_MODELS=")) {
   if (servicesOnly) throw Error("Missing local connector configuration");
   const config = fs.readFileSync(".env", "utf8");
-  if (/^COMPOSE_PROJECT_NAME=.+/m.test(config))
-    throw Error("Use a fresh installation");
-  fs.writeFileSync(
-    ".env",
-    config.replaceAll("127.0.0.1:5173", "127.0.0.1:18573"),
-  );
+  if (/^COMPOSE_PROJECT_NAME=.+/m.test(config)) throw Error("Use a fresh installation");
+  fs.writeFileSync(".env", config.replaceAll("127.0.0.1:5173", "127.0.0.1:18573"));
   fs.appendFileSync(
     ".env",
     `
@@ -35,8 +32,7 @@ RAKAZO_LOCAL_MAX_TOKENS=8192
 }
 process.loadEnvFile();
 const compose = ["compose", "-f", "docker-compose.images.yml"];
-const docker = (...args) =>
-  execFileSync("docker", [...compose, ...args], { encoding: "utf8" });
+const docker = (...args) => execFileSync("docker", [...compose, ...args], { encoding: "utf8" });
 const ready = async () => {
   try {
     return (
@@ -71,16 +67,7 @@ if (!servicesOnly || !(await webReady())) {
     try {
       execFileSync(
         "docker",
-        [
-          ...compose,
-          "up",
-          "-d",
-          "--wait",
-          "--wait-timeout",
-          "300",
-          "--pull",
-          "missing",
-        ],
+        [...compose, "up", "-d", "--wait", "--wait-timeout", "300", "--pull", "missing"],
         { stdio: "inherit" },
       );
       break;

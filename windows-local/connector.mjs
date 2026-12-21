@@ -1,20 +1,18 @@
-import http from "node:http";
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
-import path from "node:path";
+import http from "node:http";
 import os from "node:os";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
+
 process.chdir(path.dirname(fileURLToPath(import.meta.url)));
 const model = "chatgpt-codex";
 const key = fs
   .readFileSync(".env", "utf8")
   .match(/^RAKAZO_LOCAL_MODELS_API_KEY=(.+)$/m)[1]
   .trim();
-const cli = path.join(
-  process.env.APPDATA,
-  "npm/node_modules/@openai/codex/bin/codex.js",
-);
+const cli = path.join(process.env.APPDATA, "npm/node_modules/@openai/codex/bin/codex.js");
 const schema = {
   type: "object",
   additionalProperties: false,
@@ -39,8 +37,7 @@ http
         object: "list",
         data: [{ id: model, object: "model", owned_by: "local" }],
       });
-    if (req.url !== "/v1/chat/completions" || req.method !== "POST")
-      return json(404, {});
+    if (req.url !== "/v1/chat/completions" || req.method !== "POST") return json(404, {});
     if (active >= 3) return json(429, { error: { message: "Busy" } });
     active++;
     let dir;
@@ -106,18 +103,12 @@ http
           "Codex exit " +
             status +
             " " +
-            (err.match(/[Ee][Rr][Rr][Oo][Rr]: [^\n]*/)?.[0] || "").slice(
-              0,
-              180,
-            ),
+            (err.match(/[Ee][Rr][Rr][Oo][Rr]: [^\n]*/)?.[0] || "").slice(0, 180),
         );
-      const out = JSON.parse(
-        fs.readFileSync(path.join(dir, "reply.json"), "utf8"),
-      );
+      const out = JSON.parse(fs.readFileSync(path.join(dir, "reply.json"), "utf8"));
       const msg = { role: "assistant", content: out.answer };
       if (out.tool) {
-        if (!available.some((t) => t.function?.name === out.tool))
-          throw Error("Unknown tool");
+        if (!available.some((t) => t.function?.name === out.tool)) throw Error("Unknown tool");
         JSON.parse(out.arguments_json);
         msg.tool_calls = [
           {
