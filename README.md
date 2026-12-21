@@ -1,5 +1,7 @@
 # Rakazo
 
+**Windows users** ? [Start with your existing Codex login and automatic local sign-in](./windows-local/README.md). This fork builds on [elie222/rakazo](https://github.com/elie222/rakazo).
+
 [English](./README.md) | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md)
 
 [![GitHub stars](https://img.shields.io/github/stars/elie222/rakazo?labelColor=black&style=for-the-badge&color=2563EB)](https://github.com/elie222/rakazo/stargazers)
