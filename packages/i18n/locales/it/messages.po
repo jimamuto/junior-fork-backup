@@ -8356,10 +8356,6 @@ msgstr "Termina {day}"
 msgid "Ends in {reset}"
 msgstr "Termina tra {reset}"
 
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Enjoying Rakazo?"
-msgstr "Ti piace Rakazo?"
-
 #: packages/i18n/src/user-error.ts
 msgid "Enter a password"
 msgstr "Inserisci una password"
@@ -12215,7 +12211,6 @@ msgstr "Non presente nel catalogo dei plugin"
 #: apps/mobile/lib/settings/ai-consent.ts
 #: apps/mobile/lib/thread/thread-voice.ts
 #: apps/web/src/pages/shell/chat/message-cards.tsx
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
 msgid "Not now"
 msgstr "Non ora"
 
@@ -16734,10 +16729,6 @@ msgstr "Standard"
 #: apps/web/src/components/billing/ComputerUsage.tsx
 msgid "Standard hours by computer"
 msgstr "Ore standard per computer"
-
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Star on GitHub"
-msgstr "Metti una stella su GitHub"
 
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Start"

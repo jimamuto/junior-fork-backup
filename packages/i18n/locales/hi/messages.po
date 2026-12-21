@@ -8362,10 +8362,6 @@ msgstr "{day} को समाप्त"
 msgid "Ends in {reset}"
 msgstr "{reset} में समाप्त"
 
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Enjoying Rakazo?"
-msgstr "Rakazo पसंद आ रहा है?"
-
 #: packages/i18n/src/user-error.ts
 msgid "Enter a password"
 msgstr "पासवर्ड दर्ज करें"
@@ -12221,7 +12217,6 @@ msgstr "प्लगइन कैटलॉग में नहीं"
 #: apps/mobile/lib/settings/ai-consent.ts
 #: apps/mobile/lib/thread/thread-voice.ts
 #: apps/web/src/pages/shell/chat/message-cards.tsx
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
 msgid "Not now"
 msgstr "अभी नहीं"
 
@@ -16740,10 +16735,6 @@ msgstr "स्टैंडर्ड"
 #: apps/web/src/components/billing/ComputerUsage.tsx
 msgid "Standard hours by computer"
 msgstr "कंप्यूटर के हिसाब से स्टैंडर्ड घंटे"
-
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Star on GitHub"
-msgstr "GitHub पर स्टार करें"
 
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Start"

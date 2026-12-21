@@ -67,7 +67,6 @@ import {
 } from "./composer-parts";
 import type { QuoteActions } from "./composer-quotes";
 import { ComposerQuotes } from "./composer-quotes";
-import { recordMessageSent } from "./github-star-prompt";
 import { HoldToTalkStrip, useHoldToTalk } from "./hold-to-talk";
 import type { ArmedQuote } from "./use-composer-actions";
 import { useComposerFileDrop } from "./use-composer-file-drop";
@@ -533,7 +532,6 @@ const ComposerBody = memo(function Composer({
       settleComposerDraftSubmission(draftKey, submission, accepted);
       if (accepted) {
         citations.accepted();
-        recordMessageSent();
         return;
       }
     } catch {

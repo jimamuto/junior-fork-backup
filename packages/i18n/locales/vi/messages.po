@@ -8362,10 +8362,6 @@ msgstr "Kết thúc {day}"
 msgid "Ends in {reset}"
 msgstr "Kết thúc sau {reset}"
 
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Enjoying Rakazo?"
-msgstr "Bạn thấy Rakazo thế nào?"
-
 #: packages/i18n/src/user-error.ts
 msgid "Enter a password"
 msgstr "Nhập mật khẩu"
@@ -12221,7 +12217,6 @@ msgstr "Không có trong danh mục tiện ích mở rộng"
 #: apps/mobile/lib/settings/ai-consent.ts
 #: apps/mobile/lib/thread/thread-voice.ts
 #: apps/web/src/pages/shell/chat/message-cards.tsx
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
 msgid "Not now"
 msgstr "Để sau"
 
@@ -16740,10 +16735,6 @@ msgstr "Tiêu chuẩn"
 #: apps/web/src/components/billing/ComputerUsage.tsx
 msgid "Standard hours by computer"
 msgstr "Số giờ tiêu chuẩn theo máy tính"
-
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Star on GitHub"
-msgstr "Gắn sao trên GitHub"
 
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Start"

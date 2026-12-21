@@ -8362,10 +8362,6 @@ msgstr "{day} tarihinde sona eriyor"
 msgid "Ends in {reset}"
 msgstr "{reset} sonra sona eriyor"
 
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Enjoying Rakazo?"
-msgstr "Rakazo'yu beğendin mi?"
-
 #: packages/i18n/src/user-error.ts
 msgid "Enter a password"
 msgstr "Bir parola girin"
@@ -12221,7 +12217,6 @@ msgstr "Eklenti kataloğunda yok"
 #: apps/mobile/lib/settings/ai-consent.ts
 #: apps/mobile/lib/thread/thread-voice.ts
 #: apps/web/src/pages/shell/chat/message-cards.tsx
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
 msgid "Not now"
 msgstr "Şimdi değil"
 
@@ -16740,10 +16735,6 @@ msgstr "Standart"
 #: apps/web/src/components/billing/ComputerUsage.tsx
 msgid "Standard hours by computer"
 msgstr "Bilgisayara göre Standart saatler"
-
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Star on GitHub"
-msgstr "GitHub'da yıldızla"
 
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Start"

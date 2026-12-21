@@ -8356,10 +8356,6 @@ msgstr "Berakhir {day}"
 msgid "Ends in {reset}"
 msgstr "Berakhir dalam {reset}"
 
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Enjoying Rakazo?"
-msgstr "Menikmati Rakazo?"
-
 #: packages/i18n/src/user-error.ts
 msgid "Enter a password"
 msgstr "Masukkan kata sandi"
@@ -12215,7 +12211,6 @@ msgstr "Tidak ada di katalog plugin"
 #: apps/mobile/lib/settings/ai-consent.ts
 #: apps/mobile/lib/thread/thread-voice.ts
 #: apps/web/src/pages/shell/chat/message-cards.tsx
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
 msgid "Not now"
 msgstr "Nanti saja"
 
@@ -16734,10 +16729,6 @@ msgstr "Standar"
 #: apps/web/src/components/billing/ComputerUsage.tsx
 msgid "Standard hours by computer"
 msgstr "Jam standar menurut komputer"
-
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Star on GitHub"
-msgstr "Beri bintang di GitHub"
 
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Start"

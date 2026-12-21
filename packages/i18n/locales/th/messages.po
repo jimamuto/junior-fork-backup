@@ -8356,10 +8356,6 @@ msgstr "สิ้นสุด {day}"
 msgid "Ends in {reset}"
 msgstr "สิ้นสุดในอีก {reset}"
 
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Enjoying Rakazo?"
-msgstr "ชอบ Rakazo ไหม"
-
 #: packages/i18n/src/user-error.ts
 msgid "Enter a password"
 msgstr "ป้อนรหัสผ่าน"
@@ -12215,7 +12211,6 @@ msgstr "ไม่อยู่ในแคตตาล็อกปลั๊กอ
 #: apps/mobile/lib/settings/ai-consent.ts
 #: apps/mobile/lib/thread/thread-voice.ts
 #: apps/web/src/pages/shell/chat/message-cards.tsx
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
 msgid "Not now"
 msgstr "ไม่ใช่ตอนนี้"
 
@@ -16734,10 +16729,6 @@ msgstr "มาตรฐาน"
 #: apps/web/src/components/billing/ComputerUsage.tsx
 msgid "Standard hours by computer"
 msgstr "ชั่วโมงมาตรฐานแยกตามคอมพิวเตอร์"
-
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Star on GitHub"
-msgstr "ให้ดาวบน GitHub"
 
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Start"

@@ -8363,10 +8363,6 @@ msgstr "於 {day} 結束"
 msgid "Ends in {reset}"
 msgstr "{reset}後結束"
 
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Enjoying Rakazo?"
-msgstr "喜歡 Rakazo 嗎？"
-
 #: packages/i18n/src/user-error.ts
 msgid "Enter a password"
 msgstr "請輸入密碼"
@@ -12222,7 +12218,6 @@ msgstr "不在外掛程式目錄中"
 #: apps/mobile/lib/settings/ai-consent.ts
 #: apps/mobile/lib/thread/thread-voice.ts
 #: apps/web/src/pages/shell/chat/message-cards.tsx
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
 msgid "Not now"
 msgstr "暫不"
 
@@ -16741,10 +16736,6 @@ msgstr "標準"
 #: apps/web/src/components/billing/ComputerUsage.tsx
 msgid "Standard hours by computer"
 msgstr "各電腦的標準時數"
-
-#: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Star on GitHub"
-msgstr "在 GitHub 上給星"
 
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Start"
