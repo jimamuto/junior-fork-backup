@@ -3,9 +3,13 @@ import { spawn, execFileSync } from "node:child_process";
 import fs from "node:fs";
 import { setTimeout as wait } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
-process.chdir(fileURLToPath(new URL(".", import.meta.url)));
+const servicesOnly = process.argv.includes("--services-only");
+if (!servicesOnly) process.chdir(fileURLToPath(new URL(".", import.meta.url)));
+if (servicesOnly && !fs.existsSync("profile.dpapi"))
+  throw Error("An existing Bolty profile is required");
 const model = "chatgpt-codex";
 if (!fs.readFileSync(".env", "utf8").includes("\nRAKAZO_LOCAL_MODELS=")) {
+  if (servicesOnly) throw Error("Missing local connector configuration");
   const config = fs.readFileSync(".env", "utf8");
   if (/^COMPOSE_PROJECT_NAME=.+/m.test(config))
     throw Error("Use a fresh installation");
@@ -57,38 +61,44 @@ if (!(await ready())) {
   await wait(1500);
   if (!(await ready())) throw Error("Check connector.log");
 }
-for (let i = 0; i < 4; i++) {
-  try {
-    execFileSync(
-      "docker",
-      [
-        ...compose,
-        "up",
-        "-d",
-        "--wait",
-        "--wait-timeout",
-        "300",
-        "--pull",
-        "missing",
-      ],
-      { stdio: "inherit" },
-    );
-    break;
-  } catch (e) {
-    if (i === 3) throw e;
-    await wait(20000);
-  }
-}
-docker(
-  "exec",
-  "-T",
-  "api",
-  "node",
-  "-e",
-  `fetch(process.env.RAKAZO_LOCAL_MODELS_URL+'/models',{headers:{Authorization:'Bearer '+process.env.RAKAZO_LOCAL_MODELS_API_KEY}}).then(r=>{if(!r.ok)process.exit(1)})`,
-);
 const url = "http://127.0.0.1:18573";
-if (!(await fetch(url)).ok) throw Error("Web service unavailable");
+const webReady = () =>
+  fetch(url, { redirect: "error", signal: AbortSignal.timeout(3000) })
+    .then((response) => response.ok)
+    .catch(() => false);
+if (!servicesOnly || !(await webReady())) {
+  for (let i = 0; i < 4; i++) {
+    try {
+      execFileSync(
+        "docker",
+        [
+          ...compose,
+          "up",
+          "-d",
+          "--wait",
+          "--wait-timeout",
+          "300",
+          "--pull",
+          "missing",
+        ],
+        { stdio: "inherit" },
+      );
+      break;
+    } catch (e) {
+      if (i === 3) throw e;
+      await wait(20000);
+    }
+  }
+  docker(
+    "exec",
+    "-T",
+    "api",
+    "node",
+    "-e",
+    `fetch(process.env.RAKAZO_LOCAL_MODELS_URL+'/models',{headers:{Authorization:'Bearer '+process.env.RAKAZO_LOCAL_MODELS_API_KEY}}).then(r=>{if(!r.ok)process.exit(1)})`,
+  );
+  if (!(await webReady())) throw Error("Web service unavailable");
+}
 console.log("Rakazo ready", url);
 
-await import("./open.mjs");
+if (!servicesOnly) await import("./open.mjs");
