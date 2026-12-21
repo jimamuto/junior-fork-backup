@@ -2814,6 +2814,8 @@ dependencies = [
  "embed-resource",
  "gpui",
  "gpui_platform",
+ "raw-window-handle",
+ "windows-sys 0.61.2",
  "wry",
 ]
 

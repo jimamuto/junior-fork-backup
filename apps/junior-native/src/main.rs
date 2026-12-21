@@ -3,6 +3,7 @@ use gpui::{
     App, Bounds, Context, KeyBinding, Window, WindowBounds, WindowOptions, actions, div,
     prelude::*, px, rgb, size,
 };
+use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 use std::{
     io::{BufRead, BufReader},
     os::windows::process::CommandExt,
@@ -25,6 +26,25 @@ fn bounds(w: &Window) -> Rect {
     Rect {
         position: LogicalPosition::new(0., 0.).into(),
         size: LogicalSize::new(f32::from(view.width), f32::from(view.height).max(1.)).into(),
+    }
+}
+fn drag_window(w: &Window) {
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        GetMessagePos, HTCAPTION, PostMessageW, WM_NCLBUTTONDOWN,
+    };
+    let Ok(handle) = HasWindowHandle::window_handle(w) else {
+        return;
+    };
+    if let RawWindowHandle::Win32(win) = handle.as_raw() {
+        // Forward a caption drag to the GPUI parent so Windows handles snapping.
+        unsafe {
+            PostMessageW(
+                win.hwnd.get() as _,
+                WM_NCLBUTTONDOWN,
+                HTCAPTION as _,
+                GetMessagePos() as _,
+            );
+        }
     }
 }
 fn session() -> String {
@@ -72,7 +92,7 @@ impl Workspace {
         let mut context = WebContext::new(
             std::env::var_os("LOCALAPPDATA").map(|s| PathBuf::from(s).join("Bolty/Workspace")),
         );
-        let (tx, rx) = async_channel::bounded(1);
+        let (tx, rx) = async_channel::bounded(8);
         let web = WebViewBuilder::new_with_web_context(&mut context)
             .with_bounds(bounds(w))
             .with_background_color((12, 12, 12, 255))
@@ -88,6 +108,7 @@ impl Workspace {
      const style = document.createElement("style");
      style.textContent = `"#,
                 include_str!("../../web/src/workspace-desktop.css"),
+                include_str!("window.css"),
                 r#"`;
      document.head.append(style);
    }, {once:true});
@@ -97,9 +118,10 @@ impl Workspace {
  }
  "#,
             ))
+            .with_initialization_script(include_str!("window.js"))
             .with_ipc_handler(move |request| {
-                if request.body() == "fullscreen" {
-                    let _ = tx.try_send(());
+                if request.uri().to_string().starts_with(HOST) {
+                    let _ = tx.try_send(request.into_body());
                 }
             })
             .with_url(url)
@@ -107,8 +129,18 @@ impl Workspace {
             .map_err(|e| eprintln!("WebView2 failed: {e}"))
             .ok();
         cx.spawn_in(w, async move |_, cx| {
-            while rx.recv().await.is_ok() {
-                if cx.update(|w, _| w.toggle_fullscreen()).is_err() {
+            while let Ok(command) = rx.recv().await {
+                if cx
+                    .update(|w, _| match command.as_str() {
+                        "fullscreen" => w.toggle_fullscreen(),
+                        "minimize" => w.minimize_window(),
+                        "maximize" => w.zoom_window(),
+                        "close" => w.remove_window(),
+                        "drag" if !w.is_fullscreen() => drag_window(w),
+                        _ => {}
+                    })
+                    .is_err()
+                {
                     break;
                 }
             }
@@ -151,6 +183,7 @@ fn main() {
         let initial = Bounds::centered(None, size(px(1160.), px(640.)), cx);
         cx.open_window(
             WindowOptions {
+                titlebar: None,
                 window_bounds: Some(WindowBounds::Maximized(initial)),
                 window_min_size: Some(size(px(720.), px(480.))),
                 ..Default::default()
