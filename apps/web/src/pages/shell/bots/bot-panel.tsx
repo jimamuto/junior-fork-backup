@@ -21,7 +21,15 @@ import {
   SectionHeading,
 } from "@rakazo/ui-web";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronDown, ChevronLeft, ChevronRight, MoreHorizontal, Plus, X } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  MoreHorizontal,
+  Pencil,
+  Plus,
+  X,
+} from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { Suspense, useEffect, useId, useRef, useState } from "react";
 import { BotEmailAddressField } from "../../../components/BotEmailAddressField";
@@ -972,14 +980,15 @@ function InlineProfileField({
     <button
       type="button"
       aria-label={editLabel}
-      className={`min-w-0 max-w-full cursor-text break-words rounded px-2 outline-none focus-visible:ring-2 focus-visible:ring-ring ${className}`}
+      className={`inline-flex min-w-0 max-w-full cursor-pointer items-center gap-2 rounded px-2 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring ${className}`}
       onClick={() => {
         cancelled.current = false;
         setDraft(value);
         setEditing(true);
       }}
     >
-      {value}
+      <span className="min-w-0 break-words">{value}</span>
+      <Pencil aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
     </button>
   );
 }
