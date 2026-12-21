@@ -3,10 +3,12 @@ import { randomBytes } from "node:crypto";
 import { execFileSync, spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import fs from "node:fs";
-process.chdir(fileURLToPath(new URL(".", import.meta.url)));
+const native = process.argv.includes("--native");
+process.chdir(native ? process.env.BOLTY_PROFILE : fileURLToPath(new URL(".", import.meta.url)));
 const origin = "http://127.0.0.1:18573";
 const file = "profile.dpapi";
 const first = !fs.existsSync(file);
+if (native && first) throw Error("No existing local workspace profile");
 const ps = (script) =>
   execFileSync(
     "powershell.exe",
@@ -43,10 +45,7 @@ const session = await fetch(origin + "/api/auth/get-session", {
 });
 if ((await session.json())?.user?.email !== email)
   throw Error("Session verification failed");
-console.log(
-  "Local session verified",
-  cookies.map((c) => c.split("=")[0]),
-);
+if (!native) console.log("Local session verified");
 if (!process.argv.includes("--check")) {
   const route = "/" + randomBytes(32).toString("hex");
   const server = http.createServer((req, res) => {
@@ -69,6 +68,11 @@ if (!process.argv.includes("--check")) {
   });
   server.listen(0, "127.0.0.1", () => {
     const url = "http://127.0.0.1:" + server.address().port + route;
+    if (native) {
+      process.stdout.write(url + "\n");
+      setTimeout(() => server.close(), 30000).unref();
+      return;
+    }
     spawn("rundll32.exe", ["url.dll,FileProtocolHandler", url], {
       windowsHide: true,
       stdio: "ignore",

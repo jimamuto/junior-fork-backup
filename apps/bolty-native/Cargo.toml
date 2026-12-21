@@ -1,0 +1,14 @@
+[package]
+name = "bolty-native"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+async-channel = "2"
+gpui = "0.3.0"
+gpui_platform = "0.3.0"
+
+wry = "0.58.2"
+
+[profile.dev]
+debug = 0
